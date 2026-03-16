@@ -36,65 +36,68 @@ applyPhosphor:
     # TODO
 
     #--------------------------------------------------------------------------
-    movl    8(%ebp), %esi           # adresse pixel (p)
-    movl    12(%ebp), %ecx          # subpixel
+    pushl %esi
 
-    cmpl    $0, %ecx
-    je      subpixel_red
+    movl 8(%ebp), %esi
+    movl 12(%ebp), %ecx
 
-    cmpl    $1, %ecx
-    je      subpixel_green
+    cmpl $0, %ecx
+    je subpixel_red
 
-    jmp     subpixel_blue
+    cmpl $1, %ecx
+    je ubpixel_green
+
+    jmp subpixel_blue
 
 
 subpixel_red:
-    movzbl  1(%esi), %eax
-    imull   factor, %eax
-    xorl    %edx, %edx  #securité pour la division ?
-    divl    percent_conversion
-    movb    %al, 1(%esi)
+    movzbl 1(%esi), %eax
+    imull factor, %eax
+    xorl %edx, %edx
+    divl percent_conversion
+    movb %al, 1(%esi)
 
-    movzbl  2(%esi), %eax
-    imull   factor, %eax
-    xorl    %edx, %edx
-    divl    percent_conversion 
-    movb    %al, 2(%esi)
+    movzbl 2(%esi), %eax
+    imull  factor, %eax
+    xorl %edx, %edx
+    divl percent_conversion
+    movb %al, 2(%esi)
 
     jmp done_phosphor
 
 
 subpixel_green:
-    movzbl  0(%esi), %eax
-    imull   factor, %eax
-    xorl    %edx, %edx
-    divl    percent_conversion
-    movb    %al, 0(%esi)
+    movzbl 0(%esi), %eax
+    imull factor, %eax
+    xorl %edx, %edx
+    divl percent_conversion
+    movb %al, 0(%esi)
 
-    movzbl  2(%esi), %eax
-    imull   factor, %eax
-    xorl    %edx, %edx
-    divl    percent_conversion
-    movb    %al, 2(%esi)
+    movzbl 2(%esi), %eax
+    imull factor, %eax
+    xorl %edx, %edx
+    divl percent_conversion
+    movb %al, 2(%esi)
 
     jmp done_phosphor
 
 
 subpixel_blue:
-    movzbl  0(%esi), %eax
-    imull   factor, %eax
-    xorl    %edx, %edx
-    divl    percent_conversion
-    movb    %al, 0(%esi)
+    movzbl 0(%esi), %eax
+    imull factor, %eax
+    xorl %edx, %edx
+    divl percent_conversion
+    movb %al, 0(%esi)
 
-    movzbl  1(%esi), %eax
-    imull   factor, %eax
-    xorl    %edx, %edx
-    divl    percent_conversion
-    movb    %al, 1(%esi)
+    movzbl 1(%esi), %eax
+    imull factor, %eax
+    xorl %edx, %edx
+    divl percent_conversion
+    movb %al, 1(%esi)
 
 
 done_phosphor:
+    popl %esi
     #--------------------------------------------------------------------------
 
     # epilogue

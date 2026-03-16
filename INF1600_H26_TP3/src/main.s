@@ -1,5 +1,9 @@
-/*
+/*  EQUIPE 4 : Abdeldjallil Moncef MESSAI (2379958) & Adam Aoughlis (2440405)
+
     Vous pouvez modifier le liens des images. SVP mettre leur source si pris en ligne.
+    
+    L'image utilisée est une capture d'écran de celle qui a été montrée dans la consigne du TP
+    à la page 9.
 
     Commandes:
 
@@ -60,24 +64,42 @@ main:
     addl $4, %esp
     addl $16, %esp
     #--------------------------------------------------------------------------
-
-
     #################### Triangle de Sierpinski #######################
-
-
     # TODO: Créer une image vide de taille d'une puissance de 2 en appelant createImage()
     # Puisque createImage() retourne une struct Image, il faut d’abord allouer de l’espace sur la pile pour l’image, puit push l’adresse de cet espace comme 3e paramètre avant de call la fonction.
-    subl 
+    subl $16, %esp
+    movl %esp, %esi
 
+    pushl $1024
+    pushl $1024
+    pushl %esi
+    call createImage
+    addl $12, %esp
 
     # TODO: Dessiner le triangle de Sierpinski avec la fonction récursive sierpinskiImage()
+    movl $0xFFFFFFFF, %eax
+
+    pushl %eax
+    pushl %esi
+    pushl $1024
+    pushl $0
+    pushl $0
+    call sierpinskiImage
+    addl $20, %esp
 
     # TODO: Sauvegarder cette image dans le fichier outputSierpinski avec saveImage()
+    pushl $outputSierpinski
+    pushl %esi
+    call saveImage
+    addl $8, %esp
 
     # TODO: Libérer la mémoire de vos images avec freeImage()
+    pushl %esi
+    call freeImage
+    addl $4, %esp
 
-
-
+    addl $16, %esp
+    #--------------------------------------------------------------------------
 
     movl    $0, %eax
     # epilogue

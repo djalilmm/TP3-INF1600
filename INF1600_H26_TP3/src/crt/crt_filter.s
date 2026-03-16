@@ -41,24 +41,24 @@ crtFilter:
     pushl %esi
     pushl %edi
 
-    movl 8(%ebp), %esi          # Image*
-    movl (%esi), %ebx           # largeur
-    movl 4(%esi), %ecx          # hauteur
-    movl 8(%esi), %edi          # pixels**
-    movl $0, %eax               # y = 0
+    movl 8(%ebp), %esi
+    movl (%esi), %ebx
+    movl 4(%esi), %ecx
+    movl 8(%esi), %edi
+    movl $0, %eax
 
 loop_y:
     cmpl %ecx, %eax
     jge end_filter
 
-    movl (%edi,%eax,4), %edx    # ligne = pixels[y]
-    movl $0, %esi               # x = 0
+    movl (%edi,%eax,4), %edx
+    movl $0, %esi
 
 loop_x:
     cmpl %ebx, %esi
     jge next_row
 
-    leal (%edx,%esi,4), %edi    # adresse pixel (p)
+    leal (%edx,%esi,4), %edi
 
     movl %eax, %ecx
     xorl %edx, %edx

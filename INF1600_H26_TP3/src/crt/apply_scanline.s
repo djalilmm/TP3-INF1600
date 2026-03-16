@@ -23,29 +23,29 @@ applyScanline:
     # TODO
 
     #--------------------------------------------------------------------------
-    movl    8(%ebp), %esi           # adresse pixel (p)
-    movl    12(%ebp), %ecx          # pourcentage
+    movl 8(%ebp), %esi
+    movl 12(%ebp), %ecx
 
     # Rouge (r)
-    movzbl  0(%esi), %eax           # eax = p.r
-    imull   %ecx, %eax              # eax = r * pourcentage
-    xorl    %edx, %edx
-    divl    percent_conversion      # eax = (r * pourcentage)/100
-    movb    %al, 0(%esi)            # p.r = résultat
+    movzbl 0(%esi), %eax
+    imull %ecx, %eax
+    xorl %edx, %edx
+    divl percent_conversion
+    movb %al, 0(%esi)
 
     # Vert (g)
-    movzbl  1(%esi), %eax
-    imull   %ecx, %eax
-    xorl    %edx, %edx
-    divl    percent_conversion
-    movb    %al, 1(%esi)
+    movzbl 1(%esi), %eax
+    imull %ecx, %eax
+    xorl %edx, %edx
+    divl percent_conversion
+    movb %al, 1(%esi)
 
     # Bleu (b)
-    movzbl  2(%esi), %eax
-    imull   %ecx, %eax
-    xorl    %edx, %edx
-    divl    percent_conversion
-    movb    %al, 2(%esi)
+    movzbl 2(%esi), %eax
+    imull %ecx, %eax
+    xorl %edx, %edx
+    divl percent_conversion
+    movb %al, 2(%esi)
     #--------------------------------------------------------------------------
 
     # epilogue
